@@ -4,8 +4,8 @@ Free, interactive Model Context Protocol course and build-in-public
 engineering track: visual lessons, working server/client labs, security
 exercises, evaluation practice, interview prep, and portfolio projects.
 
-🔗 **Repo:** <https://github.com/TechNaom/mcp-for-everyone>
-🔗 **Live UI:** <https://technaom.github.io/mcp-for-everyone/>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Repo:** <https://github.com/TechNaom/mcp-for-everyone>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Live UI:** <https://technaom.github.io/mcp-for-everyone/>
 
 This course follows the same philosophy as `python-for-everyone` and
 `rag-for-everyone`:
