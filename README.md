@@ -104,3 +104,9 @@ build history.
 Code is licensed under [MIT](LICENSE). Educational content (lessons,
 diagrams, exercises, interview questions) is licensed under
 [CC BY 4.0](LICENSE-CONTENT).
+
+## Follow me
+
+- Website: https://manoharpapasani.pages.dev
+- LinkedIn: https://www.linkedin.com/in/manohar-papasani-b89916aa/
+- GitHub: https://github.com/TechNaom
