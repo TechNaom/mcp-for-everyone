@@ -1,0 +1,131 @@
+{
+ "page": "chapters/chapter-07-building-an-mcp-client-host/lesson.html",
+ "after": {
+  "two-jobs": [
+   {
+    "flow": {
+     "title": "The two jobs of a host",
+     "stops": [
+      {
+       "art": "box",
+       "name": "The servers",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "1. Look",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "2. Choose",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Call the tool",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "save, list, search",
+       "say": "Every server has some tools."
+      },
+      {
+       "at": 1,
+       "card": "save, list, search",
+       "say": "Job 1: the host asks for the list of all tools."
+      },
+      {
+       "at": 2,
+       "card": "Show my notes",
+       "say": "Job 2: you want your notes. Which tool fits?"
+      },
+      {
+       "at": 3,
+       "card": "list",
+       "say": "\"list\" fits. The host calls it."
+      },
+      {
+       "at": 4,
+       "card": "3 notes",
+       "say": "And first it checks: was that an answer or an error?"
+      }
+     ]
+    }
+   }
+  ],
+  "toy-host": [
+   {
+    "pick": {
+     "q": "The tool says: \"Error, no such note.\" The host says: \"Done!\" What went wrong?",
+     "options": [
+      "It did not look at the error mark",
+      "The tool was too slow"
+     ],
+     "right": 0,
+     "yes": "Yes. Always look before you say \"done\".",
+     "no": "It was quick. But what did it say?"
+    }
+   }
+  ],
+  "where-llm-fits": [
+   {
+    "pick": {
+     "q": "In a real app, who chooses the tool?",
+     "options": [
+      "The server",
+      "The AI model"
+     ],
+     "right": 1,
+     "yes": "Yes. Everything around it stays the same.",
+     "no": "The server only offers its list. Who reads your wish?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "The AI names a tool that does not exist. What should the host do?",
+     "options": [
+      "Check the list first",
+      "Trust the AI"
+     ],
+     "right": 0,
+     "yes": "Yes. Only call what is really on the list.",
+     "no": "AI can invent names that sound right. How do you find out?"
+    }
+   }
+  ]
+ }
+}

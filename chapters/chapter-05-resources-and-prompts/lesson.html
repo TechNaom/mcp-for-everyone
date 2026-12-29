@@ -70,6 +70,9 @@
 
   <section id="static-vs-templated" class="subtopic">
     <h2>Static vs. Templated Resources</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "note://{title} has a gap in the middle. What is it?", "options": ["One fixed page", "A pattern for many pages"], "right": 1, "yes": "Yes. You fill the gap with the title that you want.", "no": "Fixed pages have no gap. What goes into it?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 4's <code>note://{title}</code> resource was
       <strong>templated</strong> — the URI has a variable part, filled in
@@ -95,6 +98,9 @@ def get_note(title: str) -> str:
 
   <section id="the-gotcha" class="subtopic">
     <h2>The Gotcha: Two Separate Lists</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Two lists, not one", "stops": [{"art": "robot", "name": "Client", "col": 0, "lane": 0}, {"art": "book", "name": "List 1: fixed", "col": 1, "lane": 0}, {"art": "book", "name": "List 2: patterns", "col": 1, "lane": 1}, {"art": "page", "name": "The note", "col": 2, "lane": 1}], "links": [[0, 1], [1, 0], [0, 2], [2, 0], [2, 3]], "steps": [{"at": 0, "card": "What can I read?", "say": "The client wants to know what it can read."}, {"at": 1, "card": "What can I read?", "say": "It looks at the first list. Only the settings are there."}, {"at": 0, "card": "Only settings", "say": "\"No notes here\", it thinks. Many programs stop here!"}, {"at": 2, "card": "And patterns?", "say": "But there is a second list, with patterns."}, {"at": 3, "card": "note://todo", "say": "And there are the notes. They were there all the time."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Here's something that only shows up once you actually call the
       client methods — confirmed by running exactly this server:
@@ -123,6 +129,9 @@ RESOURCE TEMPLATES: [('note://{title}', 'get_note')]</code></pre>
 
   <section id="prompts" class="subtopic">
     <h2>Prompts: The Skipped Primitive</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You press a button: \"Summarize this.\" Who chose it, you or the AI?", "options": ["The AI", "You"], "right": 1, "yes": "Yes. A prompt is picked by a person, like from a menu.", "no": "Whose finger was on the button?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... a Prompt?</span>
       A reusable interaction template a host can surface to a user — not
@@ -178,6 +187,9 @@ result_type='complete'</code></pre>
 
   <section id="when-to-use-what" class="subtopic">
     <h2>Choosing the Right Primitive</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The AI should read the opening hours. Nothing changes. What do you take?", "options": ["A resource", "A tool"], "right": 0, "yes": "Yes. Only reading: a resource.", "no": "Does anything change when somebody reads the opening hours?"}</script></div>
+<!-- /moving pictures -->
     <table>
       <thead><tr><th>Question</th><th>Answer &rarr; Primitive</th></tr></thead>
       <tbody>
@@ -196,6 +208,9 @@ result_type='complete'</code></pre>
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Resource Nobody Could Find</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The documents are there, but no app finds them. What do you check first?", "options": ["Does the app ask for both lists?", "Are the documents too long?"], "right": 0, "yes": "Yes. That was the whole mistake.", "no": "Length is not the problem. They are not even seen."}</script></div>
+<!-- /moving pictures -->
     <p>
       An internal docs team built an MCP server exposing company policy
       documents as templated resources
@@ -295,6 +310,17 @@ client.get_prompt(name, args)       # -> PromptMessage list, no execution</code>
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 5 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/specification/latest">The MCP specification</a> <span>MCP</span><br>Resources and prompts, in full.</li>
+    <li><a href="https://github.com/modelcontextprotocol/python-sdk">The official Python SDK</a> <span>GitHub</span><br>Examples of both in Python.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

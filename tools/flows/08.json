@@ -1,0 +1,148 @@
+{
+ "page": "chapters/chapter-08-connecting-multiple-servers/lesson.html",
+ "after": {
+  "the-collision": [
+   {
+    "pick": {
+     "q": "Two servers both have a tool called \"search\". You put them into one list by name. What happens?",
+     "options": [
+      "Both are there",
+      "One disappears, without a word"
+     ],
+     "right": 1,
+     "yes": "Yes. The second one takes the place of the first.",
+     "no": "Two people, one name, one seat. Who sits there?"
+    }
+   }
+  ],
+  "namespacing": [
+   {
+    "pick": {
+     "q": "How do you keep both \"search\" tools?",
+     "options": [
+      "Put the server's name in front",
+      "Delete one"
+     ],
+     "right": 0,
+     "yes": "Yes: notes.search and docs.search. Like a family name.",
+     "no": "Then somebody misses it. How do we tell two people with the same name apart?"
+    }
+   }
+  ],
+  "routing-calls": [
+   {
+    "flow": {
+     "title": "Back to the right server",
+     "stops": [
+      {
+       "art": "person",
+       "name": "You",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The AI chooses",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "The host",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Notes server",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Docs server",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Find my note",
+       "say": "You are looking for a note."
+      },
+      {
+       "at": 1,
+       "card": "notes.search",
+       "say": "The AI picks \"notes.search\" from the long list."
+      },
+      {
+       "at": 2,
+       "card": "notes.search",
+       "say": "The host reads the first part: notes. So it knows where to go."
+      },
+      {
+       "at": 3,
+       "card": "search",
+       "say": "It takes the first part off and calls the notes server."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "The docs server has a \"search\" too. But nobody called it.",
+       "lit": [
+        4
+       ]
+      },
+      {
+       "at": 2,
+       "card": "1 note found",
+       "say": "The answer comes back to the host."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "A new server was connected. Since then an old tool finds nothing, and there is no error. What do you suspect?",
+     "options": [
+      "Two tools with one name",
+      "A broken screen"
+     ],
+     "right": 0,
+     "yes": "Yes. The new one covers the old one.",
+     "no": "What changed on that day?"
+    }
+   }
+  ]
+ }
+}

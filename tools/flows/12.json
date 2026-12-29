@@ -1,0 +1,158 @@
+{
+ "page": "chapters/chapter-12-versioning-errors-production-hardening/lesson.html",
+ "after": {
+  "dual-era-proof": [
+   {
+    "pick": {
+     "q": "One server understands the new way and the old way. What is it like?",
+     "options": [
+      "A person who speaks two languages",
+      "Two servers"
+     ],
+     "right": 0,
+     "yes": "Yes. It answers in the language it is asked in.",
+     "no": "It is only one. What does it do when an old client comes?"
+    }
+   }
+  ],
+  "what-this-means": [
+   {
+    "pick": {
+     "q": "You tested with the newest client only. Who may still call you?",
+     "options": [
+      "Only the newest",
+      "Old ones too"
+     ],
+     "right": 1,
+     "yes": "Yes. So test with an old one as well.",
+     "no": "The door is open for both. Who will come in?"
+    }
+   }
+  ],
+  "error-hardening": [
+   {
+    "pick": {
+     "q": "The tool needs a title. Somebody forgets it. What is the best answer?",
+     "options": [
+      "\"Title is missing\"",
+      "\"Error\""
+     ],
+     "right": 0,
+     "yes": "Yes. Now they know what to do.",
+     "no": "Would you know what to do with that?"
+    }
+   }
+  ],
+  "graceful-degradation": [
+   {
+    "flow": {
+     "title": "When something behind you is down",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "A caller",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Your tool",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Database is down",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "Wait, but not long",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Order 12?",
+       "say": "Somebody asks for an order."
+      },
+      {
+       "at": 1,
+       "card": "Order 12?",
+       "say": "Your tool asks the database."
+      },
+      {
+       "at": 2,
+       "card": "Order 12?",
+       "say": "But the database does not answer."
+      },
+      {
+       "at": 1,
+       "card": "No answer",
+       "say": "A bad tool would now hang, or fall over."
+      },
+      {
+       "at": 3,
+       "card": "2 seconds",
+       "say": "A good tool waits a short time, not forever."
+      },
+      {
+       "at": 1,
+       "card": "Please try later",
+       "say": "Then it stops waiting."
+      },
+      {
+       "at": 0,
+       "card": "Please try later",
+       "say": "And it says so clearly. Everything else goes on working."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "A partner uses an old client. It connects, but one answer looks strange. Who should have found this first?",
+     "options": [
+      "Your test",
+      "The partner"
+     ],
+     "right": 0,
+     "yes": "Yes. Put the old client into your tests.",
+     "no": "They did. And they were not happy."
+    }
+   }
+  ]
+ }
+}

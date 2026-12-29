@@ -78,6 +78,9 @@
 
   <section id="bespoke" class="subtopic">
     <h2>The Bespoke-Integration Trap</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Your order search works in one app. A second app wants it too, but in another shape. What do you do today?", "options": ["Write it again", "Use the same one"], "right": 0, "yes": "Yes, sadly. And a third app means a third copy.", "no": "That would be nice! But the second app cannot read that shape."}</script></div>
+<!-- /moving pictures -->
     <p>
       Nothing about the order-lookup function is hard to write. The
       problem shows up in what happens after it works once:
@@ -103,6 +106,10 @@
 
   <section id="n-times-m" class="subtopic">
     <h2>N Tools Times M Models</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Many wires, or one plug?", "stops": [{"art": "robot", "name": "4 AI apps", "col": 0, "lane": 0}, {"art": "gear", "name": "One common plug", "col": 1, "lane": 0}, {"art": "box", "name": "15 tools", "col": 2, "lane": 0}], "links": [[0, 1], [1, 2]], "steps": [{"at": null, "card": "", "say": "15 tools and 4 AI apps. Every app with every tool: that is 60 wires to build.", "lit": [0, 2]}, {"at": 0, "card": "I need an order", "say": "Now put one plug in the middle."}, {"at": 1, "card": "I need an order", "say": "Each app learns the plug once: 4 pieces of work."}, {"at": 2, "card": "I need an order", "say": "Each tool learns it once: 15 pieces of work. 19, not 60!"}]}</script></figure>
+<div class="pick"><script type="application/json">{"q": "Now a new AI app comes. With the common plug, how much new work is it?", "options": ["15 pieces", "1 piece"], "right": 1, "yes": "Yes. It learns the plug, and all 15 tools are there.", "no": "That was without the plug. What does the new app have to learn now?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Scale the picture up. Say an organization ends up with 15 internal
       tools (order lookup, ticket search, inventory check, runbook fetch,
@@ -137,6 +144,9 @@ bespoke integrations.</code></pre>
 
   <section id="what-mcp-is" class="subtopic">
     <h2>What MCP Actually Is</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Your phone and your headphones both know Bluetooth. What is MCP like?", "options": ["The headphones", "Bluetooth"], "right": 1, "yes": "Yes. It is the common language, not the thing itself.", "no": "The headphones do the work. What lets them talk to every phone?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... MCP?</span>
       The Model Context Protocol is an open specification for how an AI
@@ -160,6 +170,9 @@ bespoke integrations.</code></pre>
 
   <section id="not-a-silver-bullet" class="subtopic">
     <h2>What MCP Doesn't Solve</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A tool can delete all orders. You put it behind MCP. Is it safe now?", "options": ["Yes, MCP makes it safe", "No, just as dangerous"], "right": 1, "yes": "Yes. A good plug does not make a dangerous machine safe.", "no": "The plug is standard. But what does the machine do?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Worth being honest about scope this early, since it sets
       expectations for the whole course:
@@ -182,6 +195,9 @@ bespoke integrations.</code></pre>
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: A Support Platform's Third Rewrite</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A team wrote the same search a third time. What would have saved them?", "options": ["One server that every app can use", "A faster computer"], "right": 0, "yes": "Yes. Write once, use from everywhere.", "no": "Then they write it three times, only faster."}</script></div>
+<!-- /moving pictures -->
     <p>
       A SaaS support platform built an order-lookup tool for their chat
       assistant in 2025. In early 2026 they added a coding-agent
@@ -265,6 +281,17 @@ bespoke integrations.</code></pre>
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 1 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a> <span>Anthropic, 2024</span><br>Why MCP was made, in the words of the people who made it.</li>
+    <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol?</a> <span>MCP documentation</span><br>The short official answer to "What is it?"</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

@@ -70,6 +70,9 @@
 
   <section id="two-jobs" class="subtopic">
     <h2>The Host's Two Jobs</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The two jobs of a host", "stops": [{"art": "box", "name": "The servers", "col": 0, "lane": 0}, {"art": "robot", "name": "1. Look", "col": 1, "lane": 0}, {"art": "question", "name": "2. Choose", "col": 2, "lane": 0}, {"art": "gear", "name": "Call the tool", "col": 3, "lane": 0}, {"art": "cup", "name": "The answer", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "save, list, search", "say": "Every server has some tools."}, {"at": 1, "card": "save, list, search", "say": "Job 1: the host asks for the list of all tools."}, {"at": 2, "card": "Show my notes", "say": "Job 2: you want your notes. Which tool fits?"}, {"at": 3, "card": "list", "say": "\"list\" fits. The host calls it."}, {"at": 4, "card": "3 notes", "say": "And first it checks: was that an answer or an error?"}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       Strip away everything else, and a host does exactly two things:
     </p>
@@ -94,6 +97,9 @@
 
   <section id="toy-host" class="subtopic">
     <h2>Build: A Minimal Host</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The tool says: \"Error, no such note.\" The host says: \"Done!\" What went wrong?", "options": ["It did not look at the error mark", "The tool was too slow"], "right": 0, "yes": "Yes. Always look before you say \"done\".", "no": "It was quick. But what did it say?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A class with exactly those two responsibilities, tested against
       Chapter 4's notes server:
@@ -149,6 +155,9 @@ I don't know how to 'not_a_real_tool' -- available: ['save_note', 'list_notes', 
 
   <section id="where-llm-fits" class="subtopic">
     <h2>Where a Real LLM Fits In</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "In a real app, who chooses the tool?", "options": ["The server", "The AI model"], "right": 1, "yes": "Yes. Everything around it stays the same.", "no": "The server only offers its list. Who reads your wish?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Swap <code>ToyHost.handle</code>'s keyword lookup for a real
       decision loop and the shape barely changes: hand the model the
@@ -167,6 +176,9 @@ I don't know how to 'not_a_real_tool' -- available: ['save_note', 'list_notes', 
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Host That Trusted Tool Names Blindly</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The AI names a tool that does not exist. What should the host do?", "options": ["Check the list first", "Trust the AI"], "right": 0, "yes": "Yes. Only call what is really on the list.", "no": "AI can invent names that sound right. How do you find out?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A team's first host implementation passed whatever tool name a
       model returned straight to <code>call_tool()</code> with no
@@ -270,6 +282,17 @@ I don't know how to 'not_a_real_tool' -- available: ['save_note', 'list_notes', 
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 7 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/docs/develop/build-client">Build an MCP client</a> <span>MCP documentation</span><br>The official first client.</li>
+    <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use</a> <span>Claude documentation</span><br>How an AI model picks a tool.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

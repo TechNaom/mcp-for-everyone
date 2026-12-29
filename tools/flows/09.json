@@ -1,0 +1,144 @@
+{
+ "page": "chapters/chapter-09-permissions-scopes-sandboxing/lesson.html",
+ "after": {
+  "least-privilege": [
+   {
+    "pick": {
+     "q": "A helper only has to read notes. Which rights does it get?",
+     "options": [
+      "Read, write and delete, to be safe",
+      "Only read"
+     ],
+     "right": 1,
+     "yes": "Yes. Exactly what it needs, nothing more.",
+     "no": "Safe for whom? What can go wrong with the right to delete?"
+    }
+   }
+  ],
+  "scope-decorator": [
+   {
+    "flow": {
+     "title": "A guard in front of every tool",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "A caller",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "The guard",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Delete a note",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Not allowed",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Card: read",
+       "say": "This caller has a card with \"read\"."
+      },
+      {
+       "at": 1,
+       "card": "Delete note 3",
+       "say": "It wants to delete. The guard looks at the card."
+      },
+      {
+       "at": 3,
+       "card": "Delete note 3",
+       "say": "\"Delete\" is not on it. So: no."
+      },
+      {
+       "at": 1,
+       "card": "Not allowed",
+       "say": "The tool was never started. Nothing is lost."
+      },
+      {
+       "at": 0,
+       "card": "Not allowed",
+       "say": "The caller gets a clear answer."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "real-auth": [
+   {
+    "pick": {
+     "q": "The caller says: \"I am the boss, I may delete.\" Is that enough?",
+     "options": [
+      "Yes, it told us",
+      "No, it must prove it"
+     ],
+     "right": 1,
+     "yes": "Yes. That is what a sign-in is for.",
+     "no": "Anybody can say that. Would you open the door?"
+    }
+   }
+  ],
+  "sandboxing": [
+   {
+    "pick": {
+     "q": "A tool may read files from one folder. Somebody asks for a file two folders higher. What should happen?",
+     "options": [
+      "It stops at the folder",
+      "It reads it, a file is a file"
+     ],
+     "right": 0,
+     "yes": "Yes. Like a playpen: you can move, but only inside.",
+     "no": "Then it could read your passwords as well."
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "A tool only reads. But its key for the database can also write. Is that a problem?",
+     "options": [
+      "No, the tool never writes",
+      "Yes, one trick is enough"
+     ],
+     "right": 1,
+     "yes": "Yes. Give it a key that can only read.",
+     "no": "It never did until now. What if somebody fools it?"
+    }
+   }
+  ]
+ }
+}

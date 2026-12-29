@@ -70,6 +70,9 @@
 
   <section id="stdio-recap" class="subtopic">
     <h2>stdio: What It Actually Is</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "With stdio, who starts the server?", "options": ["The client", "It is always running"], "right": 0, "yes": "Yes. Like a lamp that you switch on yourself.", "no": "That is the other way, over the network. Here both are on one computer."}</script></div>
+<!-- /moving pictures -->
     <p>
       Per the spec: "newline-delimited messages over the standard
       streams of a client-launched subprocess." The client starts your
@@ -85,6 +88,9 @@
 
   <section id="streamable-http" class="subtopic">
     <h2>Streamable HTTP: Running It For Real</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Next door, or far away", "stops": [{"art": "robot", "name": "The app", "col": 0, "lane": 0}, {"art": "box", "name": "Server next door", "col": 1, "lane": 0}, {"art": "cloud", "name": "The network", "col": 1, "lane": 1}, {"art": "house", "name": "Server far away", "col": 2, "lane": 1}], "links": [[0, 1], [1, 0], [0, 2], [2, 3], [3, 2], [2, 0]], "steps": [{"at": 0, "card": "A question", "say": "The app has a question. Where is the server?"}, {"at": 1, "card": "A question", "say": "Same computer? Then it is started next door and they talk directly. That is stdio."}, {"at": 0, "card": "The answer", "say": "Quick, and no network."}, {"at": 2, "card": "A question", "say": "Another computer? Then over the network. That is Streamable HTTP."}, {"at": 3, "card": "A question", "say": "This server is always running. Many apps can use it."}, {"at": 2, "card": "The answer", "say": "The answer comes back the same way."}, {"at": 0, "card": "The answer", "say": "For the app it looks the same."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Streamable HTTP is the other standard transport: a real HTTP
       endpoint a pre-running server exposes, that any client can connect
@@ -142,6 +148,9 @@ RESULT: {'result': 'pong'}</code></pre>
 
   <section id="the-gotcha" class="subtopic">
     <h2>The Gotcha: <code>stateless_http</code> Defaults to False</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The rule says: no session needed. Your server still asks for one. Who is right?", "options": ["Look at the settings of your tool", "The rule must be wrong"], "right": 0, "yes": "Yes. The tool had an older way as its default.", "no": "The rule is clear. What else could decide this?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 3 taught that the 2026-07-28 spec is stateless — no
       session, every request self-contained. So a raw HTTP request to
@@ -212,6 +221,9 @@ data: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"ping", ...}]}}</code><
 
   <section id="choosing" class="subtopic">
     <h2>Choosing a Transport</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One hundred people use the server from their own computers. What do you take?", "options": ["stdio", "Streamable HTTP"], "right": 1, "yes": "Yes. One server, reached over the network.", "no": "stdio lives on one computer. Where are the hundred people?"}</script></div>
+<!-- /moving pictures -->
     <table>
       <thead><tr><th>Question</th><th>Answer</th></tr></thead>
       <tbody>
@@ -225,6 +237,9 @@ data: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"ping", ...}]}}</code><
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Load Balancer That Couldn't Help</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Three servers share the work. Server 2 does not know what server 1 remembers. What helps?", "options": ["Let nothing depend on memory", "Add a fourth server"], "right": 0, "yes": "Yes. Then any of them can answer.", "no": "Then there are four that do not know each other's memory."}</script></div>
+<!-- /moving pictures -->
     <p>
       A platform team deployed an MCP server behind a standard HTTP load
       balancer, expecting requests to distribute evenly across three
@@ -333,6 +348,17 @@ Client("http://host:port/mcp")</code></pre>
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 6 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/specification/latest">The MCP specification</a> <span>MCP</span><br>The two standard ways to connect.</li>
+    <li><a href="https://12factor.net/processes">The Twelve-Factor App: Processes</a> <span>Adam Wiggins</span><br>Why any of your servers should be able to answer.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

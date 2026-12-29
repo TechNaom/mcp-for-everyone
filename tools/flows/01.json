@@ -1,0 +1,136 @@
+{
+ "page": "chapters/chapter-01-the-integration-problem-mcp-solves/lesson.html",
+ "after": {
+  "bespoke": [
+   {
+    "pick": {
+     "q": "Your order search works in one app. A second app wants it too, but in another shape. What do you do today?",
+     "options": [
+      "Write it again",
+      "Use the same one"
+     ],
+     "right": 0,
+     "yes": "Yes, sadly. And a third app means a third copy.",
+     "no": "That would be nice! But the second app cannot read that shape."
+    }
+   }
+  ],
+  "n-times-m": [
+   {
+    "flow": {
+     "title": "Many wires, or one plug?",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "4 AI apps",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "One common plug",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "15 tools",
+       "col": 2,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "steps": [
+      {
+       "at": null,
+       "card": "",
+       "say": "15 tools and 4 AI apps. Every app with every tool: that is 60 wires to build.",
+       "lit": [
+        0,
+        2
+       ]
+      },
+      {
+       "at": 0,
+       "card": "I need an order",
+       "say": "Now put one plug in the middle."
+      },
+      {
+       "at": 1,
+       "card": "I need an order",
+       "say": "Each app learns the plug once: 4 pieces of work."
+      },
+      {
+       "at": 2,
+       "card": "I need an order",
+       "say": "Each tool learns it once: 15 pieces of work. 19, not 60!"
+      }
+     ]
+    }
+   },
+   {
+    "pick": {
+     "q": "Now a new AI app comes. With the common plug, how much new work is it?",
+     "options": [
+      "15 pieces",
+      "1 piece"
+     ],
+     "right": 1,
+     "yes": "Yes. It learns the plug, and all 15 tools are there.",
+     "no": "That was without the plug. What does the new app have to learn now?"
+    }
+   }
+  ],
+  "what-mcp-is": [
+   {
+    "pick": {
+     "q": "Your phone and your headphones both know Bluetooth. What is MCP like?",
+     "options": [
+      "The headphones",
+      "Bluetooth"
+     ],
+     "right": 1,
+     "yes": "Yes. It is the common language, not the thing itself.",
+     "no": "The headphones do the work. What lets them talk to every phone?"
+    }
+   }
+  ],
+  "not-a-silver-bullet": [
+   {
+    "pick": {
+     "q": "A tool can delete all orders. You put it behind MCP. Is it safe now?",
+     "options": [
+      "Yes, MCP makes it safe",
+      "No, just as dangerous"
+     ],
+     "right": 1,
+     "yes": "Yes. A good plug does not make a dangerous machine safe.",
+     "no": "The plug is standard. But what does the machine do?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "A team wrote the same search a third time. What would have saved them?",
+     "options": [
+      "One server that every app can use",
+      "A faster computer"
+     ],
+     "right": 0,
+     "yes": "Yes. Write once, use from everywhere.",
+     "no": "Then they write it three times, only faster."
+    }
+   }
+  ]
+ }
+}

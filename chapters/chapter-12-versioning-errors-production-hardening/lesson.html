@@ -67,6 +67,9 @@
 
   <section id="dual-era-proof" class="subtopic">
     <h2>Proof: The SDK Is Dual-Era By Default</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One server understands the new way and the old way. What is it like?", "options": ["A person who speaks two languages", "Two servers"], "right": 0, "yes": "Yes. It answers in the language it is asked in.", "no": "It is only one. What does it do when an old client comes?"}</script></div>
+<!-- /moving pictures -->
     <p>
       The Python SDK's <code>Client</code> accepts a <code>mode</code>
       parameter — <code>"auto"</code> (default) or <code>"legacy"</code>,
@@ -104,6 +107,9 @@ legacy mode protocol_version: 2025-11-25</code></pre>
 
   <section id="what-this-means" class="subtopic">
     <h2>What "Dual-Era by Default" Means for You</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You tested with the newest client only. Who may still call you?", "options": ["Only the newest", "Old ones too"], "right": 1, "yes": "Yes. So test with an old one as well.", "no": "The door is open for both. Who will come in?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 3's compatibility matrix has a row for exactly this:
       "Legacy client, Dual-era server → Works." Every server built in
@@ -122,6 +128,9 @@ legacy mode protocol_version: 2025-11-25</code></pre>
 
   <section id="error-hardening" class="subtopic">
     <h2>Build: Hardening Against Bad Input</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The tool needs a title. Somebody forgets it. What is the best answer?", "options": ["\"Title is missing\"", "\"Error\""], "right": 0, "yes": "Yes. Now they know what to do.", "no": "Would you know what to do with that?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Version handling is one axis of production readiness; input
       validation is another. Every tool's type hints already generate
@@ -162,6 +171,9 @@ legacy mode protocol_version: 2025-11-25</code></pre>
 
   <section id="graceful-degradation" class="subtopic">
     <h2>Graceful Degradation Beyond Validation</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "When something behind you is down", "stops": [{"art": "robot", "name": "A caller", "col": 0, "lane": 0}, {"art": "gear", "name": "Your tool", "col": 1, "lane": 0}, {"art": "no", "name": "Database is down", "col": 2, "lane": 0}, {"art": "clock", "name": "Wait, but not long", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [1, 3], [3, 1], [1, 0], [2, 1]], "steps": [{"at": 0, "card": "Order 12?", "say": "Somebody asks for an order."}, {"at": 1, "card": "Order 12?", "say": "Your tool asks the database."}, {"at": 2, "card": "Order 12?", "say": "But the database does not answer."}, {"at": 1, "card": "No answer", "say": "A bad tool would now hang, or fall over."}, {"at": 3, "card": "2 seconds", "say": "A good tool waits a short time, not forever."}, {"at": 1, "card": "Please try later", "say": "Then it stops waiting."}, {"at": 0, "card": "Please try later", "say": "And it says so clearly. Everything else goes on working."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Validation catches malformed requests. Production hardening also
       means planning for failures validation can't catch:
@@ -183,6 +195,9 @@ legacy mode protocol_version: 2025-11-25</code></pre>
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Client Nobody Tested Against</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A partner uses an old client. It connects, but one answer looks strange. Who should have found this first?", "options": ["Your test", "The partner"], "right": 0, "yes": "Yes. Put the old client into your tests.", "no": "They did. And they were not happy."}</script></div>
+<!-- /moving pictures -->
     <p>
       A platform team's integration tests only ever used the modern SDK
       client (the default <code>mode="auto"</code>). A partner
@@ -291,6 +306,17 @@ async with Client(mcp, mode="legacy") as c:  # forces initialize handshake
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 12 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/specification/latest">The MCP specification</a> <span>MCP</span><br>Which version says what.</li>
+    <li><a href="https://martinfowler.com/bliki/CircuitBreaker.html">Circuit Breaker</a> <span>Martin Fowler</span><br>What to do when something behind you is down.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

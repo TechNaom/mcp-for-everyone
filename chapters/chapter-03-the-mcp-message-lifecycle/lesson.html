@@ -68,6 +68,9 @@
 
   <section id="three-message-types" class="subtopic">
     <h2>The Three JSON-RPC Message Types</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A question, an answer, and a short call", "stops": [{"art": "robot", "name": "Client", "col": 0, "lane": 0}, {"art": "mail", "name": "The message", "col": 1, "lane": 0}, {"art": "box", "name": "Server", "col": 2, "lane": 0}], "links": [[0, 1], [1, 2], [1, 0], [2, 1]], "steps": [{"at": 0, "card": "Request no. 7", "say": "The client asks something. The message has a number."}, {"at": 1, "card": "Request no. 7", "say": "It travels to the server."}, {"at": 2, "card": "Request no. 7", "say": "The server does the work."}, {"at": 1, "card": "Response no. 7", "say": "The answer has the same number. So the client knows which question it belongs to."}, {"at": 0, "card": "Response no. 7", "say": "Good. Question 7 is done."}, {"at": null, "card": "", "say": "A notification is different: it has no number, because nobody waits for an answer.", "lit": [0, 1, 2]}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       Every MCP message is one of three JSON-RPC 2.0 shapes. This is the
       spec's own definition (2026-07-28), not a simplification:
@@ -123,6 +126,9 @@
 
   <section id="meta" class="subtopic">
     <h2>Where Protocol Version and Capabilities Actually Live</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Nobody says hello first. How does the server know which version the client speaks?", "options": ["It guesses", "It is written in every message"], "right": 1, "yes": "Yes. Like a letter with your language written on top.", "no": "A guess could be wrong. Where could the client write it down?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Chapter 4's test output showed something worth revisiting now:
       every response carried a field like
@@ -156,6 +162,9 @@
 
   <section id="worked-trace" class="subtopic">
     <h2>A Worked Exchange, Field By Field</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The answer comes back with the number 12. Which question was it?", "options": ["The last one", "The one with the number 12"], "right": 1, "yes": "Yes. Answers may come in another order.", "no": "Perhaps the last one took longer. What tells you for sure?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Here's a <code>tools/call</code> request against Chapter 4's notes
       server, constructed from the spec's defined shapes (field names and
@@ -211,6 +220,9 @@
 
   <section id="statelessness" class="subtopic">
     <h2>What "Stateless" Really Means</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Request 1: \"My name is Asha.\" Request 2: \"What is my name?\" May the server know it from request 1?", "options": ["Yes, same line", "No, each request stands alone"], "right": 1, "yes": "Yes. So write everything that is needed into each request.", "no": "The line is the same. But the rule says: do not lean on earlier requests."}</script></div>
+<!-- /moving pictures -->
     <p>
       This is the headline change in the 2026-07-28 spec, and it's easy
       to misread as "there's no connection." There's still a connection
@@ -235,6 +247,9 @@
 
   <section id="compatibility" class="subtopic">
     <h2>Modern vs. Legacy: The Compatibility Story</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A new client calls an old server, and the server waits for a \"hello\" that never comes. What happens?", "options": ["It fails", "It works anyway"], "right": 0, "yes": "Yes. Look at the table: both sides must share one way.", "no": "The old server needs the hello first. Does the new client send one?"}</script></div>
+<!-- /moving pictures -->
     <p>
       The spec calls 2026-07-28-and-later <strong>modern</strong> (stateless,
       per-request metadata) and 2025-11-25-and-earlier <strong>legacy</strong>
@@ -267,6 +282,9 @@
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Silent Version Mismatch</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A tool gives back nothing, and no error. What is the danger?", "options": ["Nobody notices", "It is too loud"], "right": 0, "yes": "Yes. A quiet mistake is worse than a loud one.", "no": "Is there any sound at all? That is the problem."}</script></div>
+<!-- /moving pictures -->
     <p>
       A logistics company's internal coding agent (built on a modern MCP
       client) was pointed at a partner's warehouse-inventory MCP server,
@@ -376,6 +394,18 @@ Modern client -> Legacy server = FAILS (often silently)</code></pre>
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 3 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.jsonrpc.org/specification">JSON-RPC 2.0 Specification</a> <span>JSON-RPC working group</span><br>The simple message format under MCP.</li>
+    <li><a href="https://modelcontextprotocol.io/specification/latest">The MCP specification</a> <span>MCP</span><br>Every message and field.</li>
+    <li><a href="https://12factor.net/processes">The Twelve-Factor App: Processes</a> <span>Adam Wiggins</span><br>Why a server should not depend on its memory.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

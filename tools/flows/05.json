@@ -1,0 +1,144 @@
+{
+ "page": "chapters/chapter-05-resources-and-prompts/lesson.html",
+ "after": {
+  "static-vs-templated": [
+   {
+    "pick": {
+     "q": "note://{title} has a gap in the middle. What is it?",
+     "options": [
+      "One fixed page",
+      "A pattern for many pages"
+     ],
+     "right": 1,
+     "yes": "Yes. You fill the gap with the title that you want.",
+     "no": "Fixed pages have no gap. What goes into it?"
+    }
+   }
+  ],
+  "the-gotcha": [
+   {
+    "flow": {
+     "title": "Two lists, not one",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "Client",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "List 1: fixed",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "List 2: patterns",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "page",
+       "name": "The note",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "What can I read?",
+       "say": "The client wants to know what it can read."
+      },
+      {
+       "at": 1,
+       "card": "What can I read?",
+       "say": "It looks at the first list. Only the settings are there."
+      },
+      {
+       "at": 0,
+       "card": "Only settings",
+       "say": "\"No notes here\", it thinks. Many programs stop here!"
+      },
+      {
+       "at": 2,
+       "card": "And patterns?",
+       "say": "But there is a second list, with patterns."
+      },
+      {
+       "at": 3,
+       "card": "note://todo",
+       "say": "And there are the notes. They were there all the time."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "prompts": [
+   {
+    "pick": {
+     "q": "You press a button: \"Summarize this.\" Who chose it, you or the AI?",
+     "options": [
+      "The AI",
+      "You"
+     ],
+     "right": 1,
+     "yes": "Yes. A prompt is picked by a person, like from a menu.",
+     "no": "Whose finger was on the button?"
+    }
+   }
+  ],
+  "when-to-use-what": [
+   {
+    "pick": {
+     "q": "The AI should read the opening hours. Nothing changes. What do you take?",
+     "options": [
+      "A resource",
+      "A tool"
+     ],
+     "right": 0,
+     "yes": "Yes. Only reading: a resource.",
+     "no": "Does anything change when somebody reads the opening hours?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "The documents are there, but no app finds them. What do you check first?",
+     "options": [
+      "Does the app ask for both lists?",
+      "Are the documents too long?"
+     ],
+     "right": 0,
+     "yes": "Yes. That was the whole mistake.",
+     "no": "Length is not the problem. They are not even seen."
+    }
+   }
+  ]
+ }
+}

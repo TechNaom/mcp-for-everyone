@@ -1,0 +1,306 @@
+{
+ "links": {
+  "intro": [
+   "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "Model Context Protocol",
+   "What is the Model Context Protocol?",
+   "MCP documentation"
+  ],
+  "spec": [
+   "https://modelcontextprotocol.io/specification/latest",
+   "Specification",
+   "The MCP specification",
+   "MCP"
+  ],
+  "arch": [
+   "https://modelcontextprotocol.io/docs/learn/architecture",
+   "Architecture",
+   "Architecture overview",
+   "MCP documentation"
+  ],
+  "buildserver": [
+   "https://modelcontextprotocol.io/docs/develop/build-server",
+   "Build an MCP server",
+   "Build an MCP server",
+   "MCP documentation"
+  ],
+  "buildclient": [
+   "https://modelcontextprotocol.io/docs/develop/build-client",
+   "Build an MCP client",
+   "Build an MCP client",
+   "MCP documentation"
+  ],
+  "inspector": [
+   "https://modelcontextprotocol.io/docs/tools/inspector",
+   "Inspector",
+   "MCP Inspector",
+   "MCP documentation"
+  ],
+  "security": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+   "Security",
+   "Security best practices",
+   "MCP documentation"
+  ],
+  "auth": [
+   "https://modelcontextprotocol.io/docs/tutorials/security/authorization",
+   "Authorization",
+   "Understanding authorization in MCP",
+   "MCP documentation"
+  ],
+  "news": [
+   "https://www.anthropic.com/news/model-context-protocol",
+   "Introducing the Model Context Protocol",
+   "Introducing the Model Context Protocol",
+   "Anthropic, 2024"
+  ],
+  "sdk": [
+   "https://github.com/modelcontextprotocol/python-sdk",
+   "python-sdk",
+   "The official Python SDK",
+   "GitHub"
+  ],
+  "rpc": [
+   "https://www.jsonrpc.org/specification",
+   "JSON-RPC 2.0 Specification",
+   "JSON-RPC 2.0 Specification",
+   "JSON-RPC working group"
+  ],
+  "stateless": [
+   "https://12factor.net/processes",
+   "Twelve-Factor",
+   "The Twelve-Factor App: Processes",
+   "Adam Wiggins"
+  ],
+  "tooluse": [
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "Tool use",
+   "Tool use",
+   "Claude documentation"
+  ],
+  "tools": [
+   "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "tools for",
+   "Writing effective tools for agents",
+   "Anthropic"
+  ],
+  "authz": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+   "Authorization",
+   "Authorization Cheat Sheet",
+   "OWASP"
+  ],
+  "traversal": [
+   "https://owasp.org/www-community/attacks/Path_Traversal",
+   "Path Traversal",
+   "Path Traversal",
+   "OWASP"
+  ],
+  "indirect": [
+   "https://arxiv.org/abs/2302.12173",
+   "Indirect Prompt Injection",
+   "Not what you've signed up for: Indirect Prompt Injection",
+   "Greshake and others, 2023"
+  ],
+  "injection": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+   "Prompt Injection Prevention",
+   "LLM Prompt Injection Prevention Cheat Sheet",
+   "OWASP"
+  ],
+  "trace": [
+   "https://www.w3.org/TR/trace-context/",
+   "Trace Context",
+   "Trace Context",
+   "W3C"
+  ],
+  "otel": [
+   "https://opentelemetry.io/docs/concepts/signals/traces/",
+   "Traces",
+   "Traces",
+   "OpenTelemetry"
+  ],
+  "logs": [
+   "https://12factor.net/logs",
+   "Twelve-Factor",
+   "The Twelve-Factor App: Logs",
+   "Adam Wiggins"
+  ],
+  "breaker": [
+   "https://martinfowler.com/bliki/CircuitBreaker.html",
+   "Circuit Breaker",
+   "Circuit Breaker",
+   "Martin Fowler"
+  ],
+  "adr": [
+   "https://adr.github.io/",
+   "Architectural Decision Records",
+   "Architectural Decision Records",
+   "The ADR community"
+  ]
+ },
+ "lessons": {
+  "01": [
+   [
+    "news",
+    "Why MCP was made, in the words of the people who made it."
+   ],
+   [
+    "intro",
+    "The short official answer to \"What is it?\""
+   ]
+  ],
+  "02": [
+   [
+    "arch",
+    "Host, client and server, with pictures."
+   ],
+   [
+    "spec",
+    "The exact rules, to look things up."
+   ]
+  ],
+  "03": [
+   [
+    "rpc",
+    "The simple message format under MCP."
+   ],
+   [
+    "spec",
+    "Every message and field."
+   ],
+   [
+    "stateless",
+    "Why a server should not depend on its memory."
+   ]
+  ],
+  "04": [
+   [
+    "buildserver",
+    "The official first server, step by step."
+   ],
+   [
+    "sdk",
+    "The code you use, with examples."
+   ],
+   [
+    "tools",
+    "How to describe a tool so that an AI understands it."
+   ]
+  ],
+  "05": [
+   [
+    "spec",
+    "Resources and prompts, in full."
+   ],
+   [
+    "sdk",
+    "Examples of both in Python."
+   ]
+  ],
+  "06": [
+   [
+    "spec",
+    "The two standard ways to connect."
+   ],
+   [
+    "stateless",
+    "Why any of your servers should be able to answer."
+   ]
+  ],
+  "07": [
+   [
+    "buildclient",
+    "The official first client."
+   ],
+   [
+    "tooluse",
+    "How an AI model picks a tool."
+   ]
+  ],
+  "08": [
+   [
+    "arch",
+    "How one app holds many connections."
+   ],
+   [
+    "tools",
+    "Why clear tool names matter."
+   ]
+  ],
+  "09": [
+   [
+    "security",
+    "The known dangers, and what to do."
+   ],
+   [
+    "auth",
+    "How a caller proves who it is."
+   ],
+   [
+    "authz",
+    "How to check rights, one by one."
+   ],
+   [
+    "traversal",
+    "The trick with the two dots."
+   ]
+  ],
+  "10": [
+   [
+    "indirect",
+    "The paper about orders hidden in documents."
+   ],
+   [
+    "injection",
+    "Practical defences, layer by layer."
+   ],
+   [
+    "security",
+    "What the makers of MCP advise."
+   ]
+  ],
+  "11": [
+   [
+    "inspector",
+    "The test page for your server."
+   ],
+   [
+    "trace",
+    "The standard for a number that travels along."
+   ],
+   [
+    "otel",
+    "How one request is followed through many programs."
+   ],
+   [
+    "logs",
+    "Why notes belong in one stream."
+   ]
+  ],
+  "12": [
+   [
+    "spec",
+    "Which version says what."
+   ],
+   [
+    "breaker",
+    "What to do when something behind you is down."
+   ]
+  ],
+  "13": [
+   [
+    "security",
+    "A list to check your plan against."
+   ],
+   [
+    "adr",
+    "How to write down a decision."
+   ],
+   [
+    "authz",
+    "How to decide who may see what."
+   ]
+  ]
+ }
+}

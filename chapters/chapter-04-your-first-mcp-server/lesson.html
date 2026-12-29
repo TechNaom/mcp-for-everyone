@@ -83,6 +83,9 @@
 
   <section id="core-concepts" class="subtopic">
     <h2>Tools, Resources, and the Server Object</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "\"Save this note.\" Is that a tool or a resource?", "options": ["A tool, it does something", "A resource, it is only read"], "right": 0, "yes": "Yes. Reading is a resource, doing is a tool.", "no": "After it, there is one more note. So did something change?"}</script></div>
+<!-- /moving pictures -->
     <p>
       An MCP server exposes up to three kinds of things to a client:
     </p>
@@ -116,6 +119,9 @@
 
   <section id="internals" class="subtopic">
     <h2>What Happens When a Tool Is Called</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "What happens when a tool is called?", "stops": [{"art": "robot", "name": "Client", "col": 0, "lane": 0}, {"art": "box", "name": "Your server", "col": 1, "lane": 0}, {"art": "gear", "name": "The tool: save", "col": 2, "lane": 0}, {"art": "page", "name": "The notes", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [1, 0], [2, 1], [3, 2]], "steps": [{"at": 0, "card": "What can you do?", "say": "First the client asks: \"What can you do?\""}, {"at": 1, "card": "What can you do?", "say": "The server looks at its list."}, {"at": 0, "card": "I can save, list", "say": "And answers: \"I can save notes and list them.\""}, {"at": 1, "card": "Save: buy milk", "say": "Now a new question: \"Please save: buy milk.\""}, {"at": 2, "card": "Save: buy milk", "say": "The server starts the right tool."}, {"at": 3, "card": "Buy milk", "say": "The note is stored."}, {"at": 2, "card": "Done", "say": "Done, says the tool."}, {"at": 1, "card": "Done", "say": "The server packs the answer."}, {"at": 0, "card": "Note saved", "say": "And the client has it. Two questions, nothing more."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       It helps to see the wire traffic once before writing code, so the
       code isn't magic. Under the 2026-07-28 spec, every request is
@@ -152,6 +158,9 @@
 
   <section id="build" class="subtopic">
     <h2>Build: A Notes Server</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "In the code, one line describes the tool in words. Who reads that line?", "options": ["Only other programmers", "The AI, to choose the tool"], "right": 1, "yes": "Yes. So write it clearly!", "no": "Programmers too. But who has to choose between ten tools?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Here's a complete, runnable MCP server: two tools and one resource,
       backed by an in-memory dictionary. This exact code was run against
@@ -269,6 +278,9 @@ RESOURCE: buy milk</code></pre>
 
   <section id="failure-lab" class="subtopic">
     <h2>Failure Lab: Break the Schema</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You forget to say that the note must be text. The server starts. Is everything all right?", "options": ["Yes, it starts", "No, now it takes anything"], "right": 1, "yes": "Yes. That is the trap: it looks fine.", "no": "It starts, yes. But what if somebody sends a number, or nothing?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Now break it on purpose. Change <code>save_note</code>'s signature to
       drop the type hint on <code>body</code>:
@@ -307,6 +319,9 @@ def save_note(title: str, body) -> str:   # body has no type hint
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: A Banking Runbook Tool</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Anybody can read every secret guide through your tool. What is missing?", "options": ["A check who is asking", "A nicer name"], "right": 0, "yes": "Yes. And a note of who read what.", "no": "A nice name does not stop anybody."}</script></div>
+<!-- /moving pictures -->
     <p>
       A regional bank's platform team wants an internal assistant that can
       look up an incident runbook by ID during an outage. The naive first
@@ -338,6 +353,9 @@ def get_runbook(runbook_id: str) -> str:
 
   <section id="tradeoffs" class="subtopic">
     <h2>Trade-Offs and Common Mistakes</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You show the AI 200 tools. What happens?", "options": ["It gets better", "It chooses badly, and it costs more"], "right": 1, "yes": "Yes. It has to read the whole list every time.", "no": "Imagine a menu with 200 dishes. Is it easier to choose?"}</script></div>
+<!-- /moving pictures -->
     <table class="compare-table">
       <thead><tr><th>Choice</th><th>When it fits</th><th>When it doesn't</th></tr></thead>
       <tbody>
@@ -369,6 +387,9 @@ def get_runbook(runbook_id: str) -> str:
 
   <section id="security" class="subtopic">
     <h2>Security Considerations</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A stranger can write any text into a note. How do you treat that text?", "options": ["Like something you wrote", "With care, it may be a trap"], "right": 1, "yes": "Yes. Everything from outside is untrusted.", "no": "You did not write it. Who did?"}</script></div>
+<!-- /moving pictures -->
     <p>
       This one server is low-risk — it's local, in-memory, and has no
       network reach. But the shape of the risk you'll meet at scale is
@@ -469,6 +490,18 @@ if __name__ == "__main__":
     for beginner, intermediate, senior, and architect-level questions with
     strong answers, red flags, and follow-ups.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/docs/develop/build-server">Build an MCP server</a> <span>MCP documentation</span><br>The official first server, step by step.</li>
+    <li><a href="https://github.com/modelcontextprotocol/python-sdk">The official Python SDK</a> <span>GitHub</span><br>The code you use, with examples.</li>
+    <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> <span>Anthropic</span><br>How to describe a tool so that an AI understands it.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

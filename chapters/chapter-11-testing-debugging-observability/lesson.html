@@ -68,6 +68,9 @@
 
   <section id="the-context-object" class="subtopic">
     <h2>Meet Context: The Tool's Window Into the Request</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two hundred requests arrive at the same time. How do you find one of them again?", "options": ["By its number", "By the time, about"], "right": 0, "yes": "Yes. Every request carries its own number.", "no": "At that time there were two hundred."}</script></div>
+<!-- /moving pictures -->
     <p>
       Every tool function so far has taken only its declared arguments.
       The SDK also supports an optional <code>Context</code> parameter,
@@ -110,6 +113,9 @@ async def ping(ctx: Context) -> str:
 
   <section id="deprecated-logging" class="subtopic">
     <h2>A Real Deprecation, Found by Testing</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The program works, but it says: \"This way will go away.\" What do you do?", "options": ["Ignore it, it works", "Plan the new way now"], "right": 1, "yes": "Yes. A warning is a gift. Use it early.", "no": "Today it works. And after the next update?"}</script></div>
+<!-- /moving pictures -->
     <p>
       <code>Context</code> also has <code>ctx.info()</code>,
       <code>ctx.log()</code>, and similar methods that send log messages
@@ -142,6 +148,9 @@ async def ping(ctx: Context) -> str:
 
   <section id="structured-logging" class="subtopic">
     <h2>Build: Structured Logging With Trace Correlation</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Which note helps you more later?", "options": ["\"something failed\"", "\"request 81, delete, 40 ms, error\""], "right": 1, "yes": "Yes. A computer can search it, and you can read it.", "no": "Which one? When? Why? You will ask yourself all that."}</script></div>
+<!-- /moving pictures -->
     <p>
       A small helper that emits one structured JSON line per event,
       tagged with the request ID and trace ID from <code>_meta</code>:
@@ -193,6 +202,9 @@ async def save_note(ctx: Context, title: str, body: str) -> str:
 
   <section id="debugging-workflow" class="subtopic">
     <h2>A Debugging Workflow That Uses This</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Follow one number", "stops": [{"art": "person", "name": "Something is wrong", "col": 0, "lane": 0}, {"art": "question", "name": "Its number?", "col": 1, "lane": 0}, {"art": "book", "name": "All the notes", "col": 2, "lane": 0}, {"art": "page", "name": "Only these 3 lines", "col": 3, "lane": 0}, {"art": "bulb", "name": "The reason", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "Wrong note deleted", "say": "Somebody calls: \"It deleted the wrong note!\""}, {"at": 1, "card": "Number 81", "say": "First question: which request was it? Number 81."}, {"at": 2, "card": "Number 81", "say": "There are thousands of lines. Do not read them all."}, {"at": 3, "card": "3 lines", "say": "Show only the lines with 81."}, {"at": 4, "card": "Wrong title sent", "say": "There it is: the app sent the wrong title. Found in one minute."}]}</script></figure>
+<!-- /moving pictures -->
     <p>
       With structured, trace-correlated logs in place, "it's not
       working" becomes answerable: find the trace ID for the affected
@@ -209,6 +221,9 @@ async def save_note(ctx: Context, title: str, body: str) -> str:
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Incident With No Trail</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Something was deleted. Nobody wrote down who asked and what for. Can you find out later?", "options": ["Yes, with enough time", "No, it is gone"], "right": 1, "yes": "Yes. What you do not write down, you cannot look up.", "no": "Where would you look, if there is no note?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A user reported that an assistant "deleted the wrong note." The
       support team could see, from application-level logs, that a
@@ -311,6 +326,19 @@ async def my_tool(ctx: Context, arg: str) -> str:
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 11 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a> <span>MCP documentation</span><br>The test page for your server.</li>
+    <li><a href="https://www.w3.org/TR/trace-context/">Trace Context</a> <span>W3C</span><br>The standard for a number that travels along.</li>
+    <li><a href="https://opentelemetry.io/docs/concepts/signals/traces/">Traces</a> <span>OpenTelemetry</span><br>How one request is followed through many programs.</li>
+    <li><a href="https://12factor.net/logs">The Twelve-Factor App: Logs</a> <span>Adam Wiggins</span><br>Why notes belong in one stream.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

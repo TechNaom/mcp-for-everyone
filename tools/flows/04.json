@@ -1,0 +1,195 @@
+{
+ "page": "chapters/chapter-04-your-first-mcp-server/lesson.html",
+ "after": {
+  "core-concepts": [
+   {
+    "pick": {
+     "q": "\"Save this note.\" Is that a tool or a resource?",
+     "options": [
+      "A tool, it does something",
+      "A resource, it is only read"
+     ],
+     "right": 0,
+     "yes": "Yes. Reading is a resource, doing is a tool.",
+     "no": "After it, there is one more note. So did something change?"
+    }
+   }
+  ],
+  "internals": [
+   {
+    "flow": {
+     "title": "What happens when a tool is called?",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "Client",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Your server",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "The tool: save",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "The notes",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "What can you do?",
+       "say": "First the client asks: \"What can you do?\""
+      },
+      {
+       "at": 1,
+       "card": "What can you do?",
+       "say": "The server looks at its list."
+      },
+      {
+       "at": 0,
+       "card": "I can save, list",
+       "say": "And answers: \"I can save notes and list them.\""
+      },
+      {
+       "at": 1,
+       "card": "Save: buy milk",
+       "say": "Now a new question: \"Please save: buy milk.\""
+      },
+      {
+       "at": 2,
+       "card": "Save: buy milk",
+       "say": "The server starts the right tool."
+      },
+      {
+       "at": 3,
+       "card": "Buy milk",
+       "say": "The note is stored."
+      },
+      {
+       "at": 2,
+       "card": "Done",
+       "say": "Done, says the tool."
+      },
+      {
+       "at": 1,
+       "card": "Done",
+       "say": "The server packs the answer."
+      },
+      {
+       "at": 0,
+       "card": "Note saved",
+       "say": "And the client has it. Two questions, nothing more."
+      }
+     ]
+    }
+   }
+  ],
+  "build": [
+   {
+    "pick": {
+     "q": "In the code, one line describes the tool in words. Who reads that line?",
+     "options": [
+      "Only other programmers",
+      "The AI, to choose the tool"
+     ],
+     "right": 1,
+     "yes": "Yes. So write it clearly!",
+     "no": "Programmers too. But who has to choose between ten tools?"
+    }
+   }
+  ],
+  "failure-lab": [
+   {
+    "pick": {
+     "q": "You forget to say that the note must be text. The server starts. Is everything all right?",
+     "options": [
+      "Yes, it starts",
+      "No, now it takes anything"
+     ],
+     "right": 1,
+     "yes": "Yes. That is the trap: it looks fine.",
+     "no": "It starts, yes. But what if somebody sends a number, or nothing?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "Anybody can read every secret guide through your tool. What is missing?",
+     "options": [
+      "A check who is asking",
+      "A nicer name"
+     ],
+     "right": 0,
+     "yes": "Yes. And a note of who read what.",
+     "no": "A nice name does not stop anybody."
+    }
+   }
+  ],
+  "tradeoffs": [
+   {
+    "pick": {
+     "q": "You show the AI 200 tools. What happens?",
+     "options": [
+      "It gets better",
+      "It chooses badly, and it costs more"
+     ],
+     "right": 1,
+     "yes": "Yes. It has to read the whole list every time.",
+     "no": "Imagine a menu with 200 dishes. Is it easier to choose?"
+    }
+   }
+  ],
+  "security": [
+   {
+    "pick": {
+     "q": "A stranger can write any text into a note. How do you treat that text?",
+     "options": [
+      "Like something you wrote",
+      "With care, it may be a trap"
+     ],
+     "right": 1,
+     "yes": "Yes. Everything from outside is untrusted.",
+     "no": "You did not write it. Who did?"
+    }
+   }
+  ]
+ }
+}

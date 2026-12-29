@@ -1,0 +1,157 @@
+{
+ "page": "chapters/chapter-03-the-mcp-message-lifecycle/lesson.html",
+ "after": {
+  "three-message-types": [
+   {
+    "flow": {
+     "title": "A question, an answer, and a short call",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "Client",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "mail",
+       "name": "The message",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Server",
+       "col": 2,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Request no. 7",
+       "say": "The client asks something. The message has a number."
+      },
+      {
+       "at": 1,
+       "card": "Request no. 7",
+       "say": "It travels to the server."
+      },
+      {
+       "at": 2,
+       "card": "Request no. 7",
+       "say": "The server does the work."
+      },
+      {
+       "at": 1,
+       "card": "Response no. 7",
+       "say": "The answer has the same number. So the client knows which question it belongs to."
+      },
+      {
+       "at": 0,
+       "card": "Response no. 7",
+       "say": "Good. Question 7 is done."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "A notification is different: it has no number, because nobody waits for an answer.",
+       "lit": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "meta": [
+   {
+    "pick": {
+     "q": "Nobody says hello first. How does the server know which version the client speaks?",
+     "options": [
+      "It guesses",
+      "It is written in every message"
+     ],
+     "right": 1,
+     "yes": "Yes. Like a letter with your language written on top.",
+     "no": "A guess could be wrong. Where could the client write it down?"
+    }
+   }
+  ],
+  "worked-trace": [
+   {
+    "pick": {
+     "q": "The answer comes back with the number 12. Which question was it?",
+     "options": [
+      "The last one",
+      "The one with the number 12"
+     ],
+     "right": 1,
+     "yes": "Yes. Answers may come in another order.",
+     "no": "Perhaps the last one took longer. What tells you for sure?"
+    }
+   }
+  ],
+  "statelessness": [
+   {
+    "pick": {
+     "q": "Request 1: \"My name is Asha.\" Request 2: \"What is my name?\" May the server know it from request 1?",
+     "options": [
+      "Yes, same line",
+      "No, each request stands alone"
+     ],
+     "right": 1,
+     "yes": "Yes. So write everything that is needed into each request.",
+     "no": "The line is the same. But the rule says: do not lean on earlier requests."
+    }
+   }
+  ],
+  "compatibility": [
+   {
+    "pick": {
+     "q": "A new client calls an old server, and the server waits for a \"hello\" that never comes. What happens?",
+     "options": [
+      "It fails",
+      "It works anyway"
+     ],
+     "right": 0,
+     "yes": "Yes. Look at the table: both sides must share one way.",
+     "no": "The old server needs the hello first. Does the new client send one?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "A tool gives back nothing, and no error. What is the danger?",
+     "options": [
+      "Nobody notices",
+      "It is too loud"
+     ],
+     "right": 0,
+     "yes": "Yes. A quiet mistake is worse than a loud one.",
+     "no": "Is there any sound at all? That is the problem."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "page": "chapters/chapter-13-capstone-enterprise-mcp-platform/lesson.html",
+ "after": {
+  "requirements": [
+   {
+    "pick": {
+     "q": "Patient files, and pages from the internet. One server or two?",
+     "options": [
+      "One, it is simpler",
+      "Two, they need different care"
+     ],
+     "right": 1,
+     "yes": "Yes. What is secret stays away from what is not trusted.",
+     "no": "Simpler, yes. But would you store milk next to paint?"
+    }
+   }
+  ],
+  "reference-architecture": [
+   {
+    "flow": {
+     "title": "One request through your platform",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A doctor",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "May they?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "The gateway",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "heart",
+       "name": "Patient files",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cloud",
+       "name": "Outside papers",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "page",
+       "name": "The diary",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Summary, patient 7",
+       "say": "A doctor asks for the summary of one patient."
+      },
+      {
+       "at": 1,
+       "card": "Summary, patient 7",
+       "say": "First the guard: may this doctor see patient 7? Yes."
+      },
+      {
+       "at": 2,
+       "card": "Summary, patient 7",
+       "say": "The gateway knows which server has it."
+      },
+      {
+       "at": 3,
+       "card": "Summary, patient 7",
+       "say": "The patient files are on their own server."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Papers from outside come from another server, and each one is checked for hidden orders.",
+       "lit": [
+        4,
+        2
+       ]
+      },
+      {
+       "at": 2,
+       "card": "The summary",
+       "say": "The summary comes back."
+      },
+      {
+       "at": 5,
+       "card": "Who, what, when",
+       "say": "And one line goes into the diary: who saw what, and when."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "what-to-produce": [
+   {
+    "pick": {
+     "q": "Which part of your plan shows best that you understood it?",
+     "options": [
+      "One request, followed from start to end",
+      "A list of modern words"
+     ],
+     "right": 0,
+     "yes": "Yes. If you can follow it, others can too.",
+     "no": "Nice words. But where does the request go?"
+    }
+   }
+  ],
+  "adr-format": [
+   {
+    "pick": {
+     "q": "You write down a decision. What must be there too?",
+     "options": [
+      "What you did not choose, and why",
+      "Your job title"
+     ],
+     "right": 0,
+     "yes": "Yes. In a year somebody will ask exactly that.",
+     "no": "Will that help a colleague to understand the choice?"
+    }
+   }
+  ],
+  "rubric": [
+   {
+    "pick": {
+     "q": "Your plan has one weak point. Do you write it down?",
+     "options": [
+      "Yes, openly",
+      "No, perhaps nobody sees it"
+     ],
+     "right": 0,
+     "yes": "Yes. Naming a gap shows that you see it.",
+     "no": "And if the first question is about that point?"
+    }
+   }
+  ]
+ }
+}

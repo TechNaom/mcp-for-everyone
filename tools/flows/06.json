@@ -1,0 +1,158 @@
+{
+ "page": "chapters/chapter-06-transports/lesson.html",
+ "after": {
+  "stdio-recap": [
+   {
+    "pick": {
+     "q": "With stdio, who starts the server?",
+     "options": [
+      "The client",
+      "It is always running"
+     ],
+     "right": 0,
+     "yes": "Yes. Like a lamp that you switch on yourself.",
+     "no": "That is the other way, over the network. Here both are on one computer."
+    }
+   }
+  ],
+  "streamable-http": [
+   {
+    "flow": {
+     "title": "Next door, or far away",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "The app",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Server next door",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "cloud",
+       "name": "The network",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "house",
+       "name": "Server far away",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "A question",
+       "say": "The app has a question. Where is the server?"
+      },
+      {
+       "at": 1,
+       "card": "A question",
+       "say": "Same computer? Then it is started next door and they talk directly. That is stdio."
+      },
+      {
+       "at": 0,
+       "card": "The answer",
+       "say": "Quick, and no network."
+      },
+      {
+       "at": 2,
+       "card": "A question",
+       "say": "Another computer? Then over the network. That is Streamable HTTP."
+      },
+      {
+       "at": 3,
+       "card": "A question",
+       "say": "This server is always running. Many apps can use it."
+      },
+      {
+       "at": 2,
+       "card": "The answer",
+       "say": "The answer comes back the same way."
+      },
+      {
+       "at": 0,
+       "card": "The answer",
+       "say": "For the app it looks the same."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "the-gotcha": [
+   {
+    "pick": {
+     "q": "The rule says: no session needed. Your server still asks for one. Who is right?",
+     "options": [
+      "Look at the settings of your tool",
+      "The rule must be wrong"
+     ],
+     "right": 0,
+     "yes": "Yes. The tool had an older way as its default.",
+     "no": "The rule is clear. What else could decide this?"
+    }
+   }
+  ],
+  "choosing": [
+   {
+    "pick": {
+     "q": "One hundred people use the server from their own computers. What do you take?",
+     "options": [
+      "stdio",
+      "Streamable HTTP"
+     ],
+     "right": 1,
+     "yes": "Yes. One server, reached over the network.",
+     "no": "stdio lives on one computer. Where are the hundred people?"
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "Three servers share the work. Server 2 does not know what server 1 remembers. What helps?",
+     "options": [
+      "Let nothing depend on memory",
+      "Add a fourth server"
+     ],
+     "right": 0,
+     "yes": "Yes. Then any of them can answer.",
+     "no": "Then there are four that do not know each other's memory."
+    }
+   }
+  ]
+ }
+}

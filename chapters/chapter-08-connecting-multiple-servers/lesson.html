@@ -66,6 +66,9 @@
 
   <section id="the-collision" class="subtopic">
     <h2>Reproducing the Collision</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two servers both have a tool called \"search\". You put them into one list by name. What happens?", "options": ["Both are there", "One disappears, without a word"], "right": 1, "yes": "Yes. The second one takes the place of the first.", "no": "Two people, one name, one seat. Who sits there?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Two independent servers, each with a <code>search</code> tool that
       does something completely different:
@@ -123,6 +126,9 @@ Naive merged catalog: {'search': 'B'}</code></pre>
 
   <section id="namespacing" class="subtopic">
     <h2>The Fix: Namespacing</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "How do you keep both \"search\" tools?", "options": ["Put the server's name in front", "Delete one"], "right": 0, "yes": "Yes: notes.search and docs.search. Like a family name.", "no": "Then somebody misses it. How do we tell two people with the same name apart?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Prefix each tool name with its originating server's identifier
       before merging:
@@ -156,6 +162,9 @@ for t in tools_b.tools:
 
   <section id="routing-calls" class="subtopic">
     <h2>Routing Calls Back to the Right Server</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Back to the right server", "stops": [{"art": "person", "name": "You", "col": 0, "lane": 0}, {"art": "robot", "name": "The AI chooses", "col": 1, "lane": 0}, {"art": "gear", "name": "The host", "col": 2, "lane": 0}, {"art": "page", "name": "Notes server", "col": 3, "lane": 0}, {"art": "book", "name": "Docs server", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [2, 4], [3, 2], [4, 2]], "steps": [{"at": 0, "card": "Find my note", "say": "You are looking for a note."}, {"at": 1, "card": "notes.search", "say": "The AI picks \"notes.search\" from the long list."}, {"at": 2, "card": "notes.search", "say": "The host reads the first part: notes. So it knows where to go."}, {"at": 3, "card": "search", "say": "It takes the first part off and calls the notes server."}, {"at": null, "card": "", "say": "The docs server has a \"search\" too. But nobody called it.", "lit": [4]}, {"at": 2, "card": "1 note found", "say": "The answer comes back to the host."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>
       Namespacing the catalog is only half the job — when the model
       picks <code>notes-service.search</code>, the host needs to strip
@@ -183,6 +192,9 @@ async def call_namespaced_tool(namespaced_name: str, arguments: dict):
 
   <section id="production" class="subtopic">
     <h2>Production Scenario: The Silently Shadowed Tool</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A new server was connected. Since then an old tool finds nothing, and there is no error. What do you suspect?", "options": ["Two tools with one name", "A broken screen"], "right": 0, "yes": "Yes. The new one covers the old one.", "no": "What changed on that day?"}</script></div>
+<!-- /moving pictures -->
     <p>
       A platform team connected a new "documentation search" server to
       an existing host that already had a "notes search" server
@@ -289,6 +301,17 @@ assert len(catalog) == sum(len((await c.list_tools()).tools) for c in clients.va
     <span class="label">Interview questions (4 levels)</span>
     See <a href="interview-questions.html">Chapter 8 interview questions</a>.
   </div>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://modelcontextprotocol.io/docs/learn/architecture">Architecture overview</a> <span>MCP documentation</span><br>How one app holds many connections.</li>
+    <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> <span>Anthropic</span><br>Why clear tool names matter.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

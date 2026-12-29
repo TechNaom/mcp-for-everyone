@@ -1,0 +1,145 @@
+{
+ "page": "chapters/chapter-11-testing-debugging-observability/lesson.html",
+ "after": {
+  "the-context-object": [
+   {
+    "pick": {
+     "q": "Two hundred requests arrive at the same time. How do you find one of them again?",
+     "options": [
+      "By its number",
+      "By the time, about"
+     ],
+     "right": 0,
+     "yes": "Yes. Every request carries its own number.",
+     "no": "At that time there were two hundred."
+    }
+   }
+  ],
+  "deprecated-logging": [
+   {
+    "pick": {
+     "q": "The program works, but it says: \"This way will go away.\" What do you do?",
+     "options": [
+      "Ignore it, it works",
+      "Plan the new way now"
+     ],
+     "right": 1,
+     "yes": "Yes. A warning is a gift. Use it early.",
+     "no": "Today it works. And after the next update?"
+    }
+   }
+  ],
+  "structured-logging": [
+   {
+    "pick": {
+     "q": "Which note helps you more later?",
+     "options": [
+      "\"something failed\"",
+      "\"request 81, delete, 40 ms, error\""
+     ],
+     "right": 1,
+     "yes": "Yes. A computer can search it, and you can read it.",
+     "no": "Which one? When? Why? You will ask yourself all that."
+    }
+   }
+  ],
+  "debugging-workflow": [
+   {
+    "flow": {
+     "title": "Follow one number",
+     "stops": [
+      {
+       "art": "person",
+       "name": "Something is wrong",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Its number?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "All the notes",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Only these 3 lines",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "bulb",
+       "name": "The reason",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Wrong note deleted",
+       "say": "Somebody calls: \"It deleted the wrong note!\""
+      },
+      {
+       "at": 1,
+       "card": "Number 81",
+       "say": "First question: which request was it? Number 81."
+      },
+      {
+       "at": 2,
+       "card": "Number 81",
+       "say": "There are thousands of lines. Do not read them all."
+      },
+      {
+       "at": 3,
+       "card": "3 lines",
+       "say": "Show only the lines with 81."
+      },
+      {
+       "at": 4,
+       "card": "Wrong title sent",
+       "say": "There it is: the app sent the wrong title. Found in one minute."
+      }
+     ]
+    }
+   }
+  ],
+  "production": [
+   {
+    "pick": {
+     "q": "Something was deleted. Nobody wrote down who asked and what for. Can you find out later?",
+     "options": [
+      "Yes, with enough time",
+      "No, it is gone"
+     ],
+     "right": 1,
+     "yes": "Yes. What you do not write down, you cannot look up.",
+     "no": "Where would you look, if there is no note?"
+    }
+   }
+  ]
+ }
+}
